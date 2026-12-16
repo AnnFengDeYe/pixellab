@@ -6,11 +6,10 @@ A small image-processing library that you build yourself, in modern C++.
 
 **How do I run it?**
 
-* **In your editor** (CLion, VS Code with the CMake Tools extension, Visual
-  Studio, or any other that understands CMake): open this folder, choose the
-  target **grade**, and run it.
-* **In a terminal:** go to this folder and type `sh grade.sh` (on Windows:
-  `.\grade.bat`).
+* **In your editor** (CLion, VS Code with the CMake Tools extension, or any
+  other that understands CMake): open this folder, choose the target **grade**,
+  and run it.
+* **In a terminal:** go to this folder and type `sh grade.sh`.
 
 Either way your code is compiled and tested, and a report opens in your
 browser. On a fresh copy every test fails. That is expected: nothing is
@@ -40,16 +39,18 @@ Everything below is reference. Read it when you need it.
 
 ## 1. What you need
 
-A **C++20 compiler**, and whatever editor you like.
+**macOS or Linux**, a **C++20 compiler**, and whatever editor you like.
 
-| System  | Compiler                                                                 |
+| System  | What to install                                                          |
 |---------|--------------------------------------------------------------------------|
-| macOS   | Xcode Command Line Tools (`xcode-select --install`)                      |
-| Windows | Visual Studio 2022 with the "Desktop development with C++" workload, or MinGW-w64 (GCC 12+) |
+| macOS   | Xcode Command Line Tools: `xcode-select --install`                       |
+| Linux   | GCC 11 or newer, or Clang 14 or newer. On Ubuntu and Debian: `sudo apt install g++` |
+| Windows | PixelLab does not run on Windows itself. Install Linux first, for example WSL or a virtual machine, and work in there. |
 
-Any compiler from the last two or three years is fine. There is nothing to
-configure: the grader finds the compiler by itself, and it recompiles only what
-you changed, so run it as often as you like.
+Both kinds of processor are supported on both systems: Intel/AMD (x86_64) and
+ARM (arm64, which includes Apple silicon). There is nothing to configure: the
+grader finds the compiler by itself, and it recompiles only what you changed,
+so run it as often as you like.
 
 What you end up with: you start from an empty `Image` class and finish with
 blur, edge detection, a filter pipeline, zero-copy views and a handful of bonus
@@ -67,8 +68,8 @@ not just the pictures.
 | `src/`           | **Your code.** The only thing that is graded and the only thing you hand in. |
 | `playground.cpp` | Also yours: a small program with a `main()`, for experiments and for the debugger. Not graded, not handed in. |
 | `CMakeLists.txt` | Lets an editor open the project, and gives it the targets **grade** and **playground**. Nothing to change. |
-| `grade.sh`       | Starts the grader from a terminal (`grade.bat` on Windows).           |
-| `grader/`        | The grader itself: a program, without its source.                     |
+| `grade.sh`       | Starts the grader from a terminal.                                    |
+| `grader/`        | The grader itself, once for each system: programs, without their source. |
 
 Running things adds a few more: `report.html`, a `build/` folder with what the
 grader compiled, and whatever your editor keeps for itself (for example
@@ -226,7 +227,7 @@ In your editor, choose the target **playground** and run or debug it. In a
 terminal:
 
 ```
-c++ -std=c++20 -I. -Isrc playground.cpp src/*.cpp -o playground
+c++ -std=c++20 -pthread -I. -Isrc playground.cpp src/*.cpp -o playground
 ./playground
 ```
 
@@ -315,9 +316,8 @@ system, ask your instructor.
 **My editor cannot run "your_code".** That target is your library, not a
 program. Choose **grade** or **playground**.
 
-**"No working C++ compiler was found."** Install one (section 1). On Windows
-with Visual Studio, if the message stays, start the grader from the
-"Developer PowerShell for VS 2022" in the Start menu.
+**"No working C++ compiler was found."** Install one (section 1), then check
+that `c++ --version` prints something in the terminal you use.
 
 **"Your code does not compile yet."** The compiler's messages are printed right
 above that line. Start with the first one; later ones are often just
@@ -334,6 +334,10 @@ clears the mark that macOS puts on downloaded files.
 
 **"grader/... is missing."** The `grader` folder must stay next to `grade.sh`.
 If it is there but holds no grader for your system, ask your instructor.
+
+**The report does not open by itself.** On Linux without a desktop (a remote
+shell, for example) there is no browser to open. The grader prints where it
+wrote `report.html`; open that file in any browser.
 
 **The grader seems to hang.** One of your functions is probably in an infinite
 loop. Each affected test is stopped after 10 seconds, so just wait: the report

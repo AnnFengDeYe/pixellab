@@ -2,8 +2,6 @@ build/
 cmake-build-*/
 report.html
 /playground
-/playground.exe
 .DS_Store
 .idea/
 .vscode/
-.vs/

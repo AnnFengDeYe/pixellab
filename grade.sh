@@ -3,14 +3,26 @@
 cd "$(dirname "$0")" || exit 1
 
 case "$(uname -s)" in
-    Darwin) grader="grader/pixellab-grader-macos" ;;
-    *)      grader="grader/pixellab-grader-linux" ;;
+    Darwin)
+        grader="grader/pixellab-grader-macos" ;;
+    Linux)
+        case "$(uname -m)" in
+            x86_64 | amd64)  grader="grader/pixellab-grader-linux-x86_64" ;;
+            aarch64 | arm64) grader="grader/pixellab-grader-linux-arm64" ;;
+            *)
+                echo "error: there is no grader for this kind of processor ($(uname -m))." >&2
+                echo "       PixelLab runs on x86_64 and on arm64." >&2
+                exit 1 ;;
+        esac ;;
+    *)
+        echo "error: PixelLab runs on macOS and on Linux." >&2
+        echo "       On Windows, install Linux first (for example WSL) and work in there." >&2
+        exit 1 ;;
 esac
 
 if [ ! -f "$grader" ]; then
     echo "error: $grader is missing." >&2
-    echo "       Either this handout has no grader for your system, or the grader folder is no longer next to" >&2
-    echo "       this script. Unpack the handout again, or ask your instructor." >&2
+    echo "       The grader folder must stay next to this script. Get the project again, or ask your instructor." >&2
     exit 1
 fi
 
