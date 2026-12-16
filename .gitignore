@@ -1,6 +1,7 @@
 build/
 cmake-build-*/
 report.html
+showcase.html
 /playground
 .DS_Store
 .idea/

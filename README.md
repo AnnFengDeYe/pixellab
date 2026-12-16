@@ -15,6 +15,10 @@ Either way your code is compiled and tested, and a report opens in your
 browser. On a fresh copy every test fails. That is expected: nothing is
 implemented yet, and it shows that everything is set up correctly.
 
+Next to **grade** there is **show** (in a terminal: `sh grade.sh --show`). It
+does the same, and then plays your *showcase*: an animation of the hardest
+effect your code gets right so far.
+
 **Where is `main()`?** Not in `src/`. There you are not writing a program; you
 are writing a *library*, a set of functions. The grader is a program that uses
 your library: it has its own `main()`, calls your functions, and checks what
@@ -67,11 +71,11 @@ not just the pictures.
 | `pixellab.hpp`   | The specification: every function you must write, with its exact behavior. Read it; do not edit it. |
 | `src/`           | **Your code.** The only thing that is graded and the only thing you hand in. |
 | `playground.cpp` | Also yours: a small program with a `main()`, for experiments and for the debugger. Not graded, not handed in. |
-| `CMakeLists.txt` | Lets an editor open the project, and gives it the targets **grade** and **playground**. Nothing to change. |
+| `CMakeLists.txt` | Lets an editor open the project, and gives it the targets **grade**, **show** and **playground**. Nothing to change. |
 | `grade.sh`       | Starts the grader from a terminal.                                    |
-| `grader/`        | The grader itself, once for each system: programs, without their source. |
+| `grader/`        | The grader itself, once for each system: programs, without their source. With it, the pictures of the showcase. |
 
-Running things adds a few more: `report.html`, a `build/` folder with what the
+Running things adds a few more: `report.html`, `showcase.html`, a `build/` folder with what the
 grader compiled, and whatever your editor keeps for itself (for example
 `cmake-build-debug/`, `.idea/` or `.vscode/`). You can delete all of them at
 any time.
@@ -190,12 +194,13 @@ What that means for you:
   with garbage on purpose, so "forgot to zero it" always shows up.
 * **The report** opens with your score and a map: a bar for every tier, a
   segment for every task, as wide as the task is worth and as full as you
-  earned it. The hatched parts are graded on demo day. Below the map every test
-  is a row; click a row to open it. It shows the input image, your output and,
-  when your output is wrong, the expected output and a map of the pixels that
-  differ, then the list of checks and the exact calls the grader made. The
-  first failed test of every task is open already. Click any picture to enlarge
-  it. The **Present** button walks through all tasks one at a time.
+  earned it. The hatched parts, and everything with a lock, are graded on demo
+  day. Below the map every test is a row; click a row to open it. The first
+  test that failed is open already: that is where to go on. What your code
+  produced is marked with a cross and what it should have produced with a
+  check; a third picture shows the pixels that differ, and a light bulb holds a
+  hint. Under them are the exact calls the grader made. Click any picture to
+  enlarge it. The **Present** button walks through all tasks one at a time.
 
 ### What your grader checks, and what it does not
 
@@ -296,6 +301,11 @@ that works is the one that gets played.
 | 4     | Mosaic through a view  | C1     |
 | 5     | Zoom and focus pull    | C3, C4 |
 | 6     | Green screen           | X3     |
+
+You can watch your showcase at home at any time: run **show**. It is the same
+animation, from the same pictures. One thing differs: level 6 rests on a bonus
+task, and bonus tasks are judged on demo day only, so at home that level shows
+a lock.
 
 Tips for code that compiles everywhere:
 

@@ -1,5 +1,6 @@
 # Project file for editors that use CMake. Nothing to change here.
 #   grade        compiles and tests src/, then opens the report (the same as: sh grade.sh)
+#   show         the same, then plays the showcase instead (the same as: sh grade.sh --show)
 #   playground   runs playground.cpp
 cmake_minimum_required(VERSION 3.20)
 project(pixellab LANGUAGES CXX)
@@ -47,6 +48,9 @@ int main(int argc, char** argv) {
     const std::string root = R"PLPATH(@CMAKE_CURRENT_SOURCE_DIR@)PLPATH";
     const std::string grader = R"PLPATH(@PL_GRADER@)PLPATH";
     std::vector<std::string> arguments = {grader, "--src", root + "/src", "--build", root + "/build", "--report", root + "/report.html"};
+#if defined(PL_SHOW)
+    arguments.emplace_back("--show");
+#endif
     for (int i = 1; i < argc; ++i) {
         arguments.emplace_back(argv[i]);
     }
@@ -61,9 +65,12 @@ int main(int argc, char** argv) {
 }
 ]=])
     add_executable(grade "${CMAKE_CURRENT_BINARY_DIR}/grade_launcher.cpp")
+    add_executable(show "${CMAKE_CURRENT_BINARY_DIR}/grade_launcher.cpp")
+    target_compile_definitions(show PRIVATE PL_SHOW)
     add_dependencies(grade your_code)
+    add_dependencies(show your_code)
 else()
-    message(STATUS "PixelLab: there is no grader for this system in grader/, so there is no 'grade' to run here.")
+    message(STATUS "PixelLab: there is no grader for this system in grader/, so there is no 'grade' or 'show' to run here.")
 endif()
 
 add_executable(playground playground.cpp)

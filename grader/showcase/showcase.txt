@@ -1,0 +1,38 @@
+# PixelLab showcase: which picture is used for which level.
+#
+# One picture per line, four fields separated by '|':
+#
+#     level | file in photos/ | options | credit shown under the picture
+#
+# A level may have several pictures; each team gets one of them (chosen from the team's name), so the same
+# clip is not played over and over. Options, separated by spaces:
+#
+#     face=x,y,w,h         level 4: the rectangle that receives the mosaic, in percent of width and height
+#     focus=x,y zoom=z     level 5: where the camera ends up (percent) and how far it zooms in
+#     backgrounds=a,b,c    level 6: the pictures the actor is placed in front of, one after the other
+#     tolerance=n          level 6: the tolerance passed to chroma_key_composite
+#
+# To use a picture of your own, put it into photos/ (jpg or png) and add a line here. Any size works; it is
+# scaled to fit the stage. A level-6 actor must be photographed in front of a green screen.
+
+1 | van-gogh-wheat-field.jpg | - | Vincent van Gogh, Wheat Field with Cypresses (1889). The Metropolitan Museum of Art, New York. Public domain (CC0).
+1 | van-gogh-irises.jpg | - | Vincent van Gogh, Irises (1890). The Metropolitan Museum of Art, New York. Public domain (CC0).
+1 | van-gogh-cypresses.jpg | - | Vincent van Gogh, Cypresses (1889). The Metropolitan Museum of Art, New York. Public domain (CC0).
+
+2 | hokusai-great-wave.jpg | - | Katsushika Hokusai, Under the Wave off Kanagawa (The Great Wave) (about 1830-32). The Metropolitan Museum of Art, New York. Public domain (CC0).
+2 | el-greco-view-of-toledo.jpg | - | El Greco, View of Toledo (about 1599-1600). The Metropolitan Museum of Art, New York. Public domain (CC0).
+2 | bruegel-harvesters.jpg | - | Pieter Bruegel the Elder, The Harvesters (1565). The Metropolitan Museum of Art, New York. Public domain (CC0).
+
+3 | van-gogh-la-berceuse.jpg | - | Vincent van Gogh, La Berceuse (Woman Rocking a Cradle) (1889). The Metropolitan Museum of Art, New York. Public domain (CC0).
+3 | degas-dance-class.jpg | - | Edgar Degas, The Dance Class (1874). The Metropolitan Museum of Art, New York. Public domain (CC0).
+3 | van-gogh-self-portrait.jpg | - | Vincent van Gogh, Self-Portrait with a Straw Hat (1887). The Metropolitan Museum of Art, New York. Public domain (CC0).
+
+4 | van-gogh-self-portrait.jpg | face=25.8,28.9,48.4,38.9 | Vincent van Gogh, Self-Portrait with a Straw Hat (1887). The Metropolitan Museum of Art, New York. Public domain (CC0).
+4 | rembrandt-self-portrait.jpg | face=33.2,23.1,31.3,28.6 | Rembrandt van Rijn, Self-Portrait (1660). The Metropolitan Museum of Art, New York. Public domain (CC0).
+4 | velazquez-juan-de-pareja.jpg | face=31.6,18.2,25.6,27.7 | Diego Velazquez, Juan de Pareja (1650). The Metropolitan Museum of Art, New York. Public domain (CC0).
+
+5 | bierstadt-rocky-mountains.jpg | focus=60.1,66.2 zoom=3.2 | Albert Bierstadt, The Rocky Mountains, Lander's Peak (1863). The Metropolitan Museum of Art, New York. Public domain (CC0).
+5 | leutze-washington-crossing.jpg | focus=47.0,40.1 zoom=2.8 | Emanuel Leutze, Washington Crossing the Delaware (1851). The Metropolitan Museum of Art, New York. Public domain (CC0).
+5 | cole-oxbow.jpg | focus=60.3,70.7 zoom=2.6 | Thomas Cole, View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm (The Oxbow) (1836). The Metropolitan Museum of Art, New York. Public domain (CC0).
+
+6 | william-on-green.png | backgrounds=hokusai-great-wave.jpg,van-gogh-wheat-field.jpg,bierstadt-rocky-mountains.jpg tolerance=40 | Egypt, Middle Kingdom, Hippopotamus ("William") (about 1961-1878 B.C.), placed in front of a green screen for this project. The Metropolitan Museum of Art, New York. Public domain (CC0).
