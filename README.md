@@ -139,15 +139,18 @@ to it. Read carefully: the grader follows the specification to the letter.
 | C3   | Resampling   | `src/resample.cpp`                             | 6      |
 | C4   | Fast blur    | `src/resample.cpp`                             | 6      |
 
-### Bonus (20 points)
+### Bonus
 
-| Task | What                    | You write in    | Points |
-|------|-------------------------|-----------------|--------|
-| X1   | Median filter           | `src/bonus.cpp` | 4      |
-| X2   | Histogram equalization  | `src/bonus.cpp` | 4      |
-| X3   | Chroma key              | `src/bonus.cpp` | 4      |
-| X4   | Row-parallel loop       | `src/bonus.cpp` | 4      |
-| X5   | ASCII art               | `src/bonus.cpp` | 4      |
+| Task | What                    | You write in    |
+|------|-------------------------|-----------------|
+| X1   | Median filter           | `src/bonus.cpp` |
+| X2   | Histogram equalization  | `src/bonus.cpp` |
+| X3   | Chroma key              | `src/bonus.cpp` |
+| X4   | Row-parallel loop       | `src/bonus.cpp` |
+| X5   | ASCII art               | `src/bonus.cpp` |
+
+Bonus tasks are scored on demo day, on top of the 100 points above. What each
+of them is worth is not announced beforehand.
 
 ### Suggested order
 
@@ -194,7 +197,8 @@ What that means for you:
   with garbage on purpose, so "forgot to zero it" always shows up.
 * **The report** opens with your score and a map: a bar for every tier, a
   segment for every task, as wide as the task is worth and as full as you
-  earned it. The hatched parts, and everything with a lock, are graded on demo
+  earned it (the bonus tasks are equal squares instead, whatever they are
+  worth). The hatched parts, and everything with a lock, are graded on demo
   day. Below the map every test is a row; click a row to open it. The first
   test that failed is open already: that is where to go on. What your code
   produced is marked with a cross and what it should have produced with a
@@ -208,7 +212,7 @@ What that means for you:
 |--------------------|--------------------------------------|-----------------------------------|
 | Public tests       | 68.5 of the 100 core points          | Same tests, **different input data** |
 | Hidden tests       | Not included                         | The remaining 31.5 core points    |
-| Bonus tasks        | Shows your output, **does not score it** | 20 points                     |
+| Bonus tasks        | Shows your output, **does not score it** | Scored, on top of the core points |
 
 The hidden tests are not tricks. They only check behavior that the
 specification spells out: empty images, 1x1 images, odd sizes, 4-channel
